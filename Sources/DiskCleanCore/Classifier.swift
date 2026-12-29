@@ -346,7 +346,7 @@ public struct Classifier {
         }
         if parts[0] == "Library" {
             if node.isDirectory, parts.count > 3, parts[1] == "Application Support", Self.electronCaches.contains(name) {
-                return Verdict(.redownload, "app-cache", "App cache (\(parts[2]))", "Rebuilt when you open the app")
+                return Verdict(.redownload, "app-cache", "App cache (\(String(parts[2])))", "Rebuilt when you open the app")
             }
             // Never recommend other app data by name alone.
             return node.isDirectory ? nil : fileVerdict(node, parts: parts, insideProject: true)
