@@ -64,7 +64,7 @@ main li { margin-bottom: 7px; }
 figure { margin: 24px 0 30px; }
 figure.sheet { max-width: 640px; }
 figcaption { color: var(--soft); font-size: 15px; margin-top: 8px; max-width: 68ch; }
-figure.sheet img { border-radius: 10px; border: 1px solid var(--line); }
+figure.sheet img { display: block; max-width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); }
 .table { overflow-x: auto; margin: 18px 0 26px; }
 table { border-collapse: collapse; width: 100%; max-width: 860px; font-size: 16px; }
 th, td { text-align: left; vertical-align: top; padding: 10px 18px 10px 0; border-bottom: 1px solid var(--line); }
