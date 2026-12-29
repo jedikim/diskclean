@@ -22,7 +22,7 @@
     <p>DiskClean draws your disk as a map, says which items you can download or build again, and moves what you choose to the Trash or to your own external storage. You can put back anything it moved until you delete it for good.</p>
     <div class="get">
       <a class="button" href="#install">Build and install</a>
-      <span>Free and open source, for macOS 14 or later. You build it on your own Mac with one command</span>
+      <span>Free and open source, for the latest macOS. You build it on your own Mac with one command</span>
     </div>
     <img class="screen" src="images/recommend-en.png" width="1653" height="1066" alt="DiskClean showing recommendations as a list on the left and as a map on the right">
   </div>
@@ -243,7 +243,7 @@ scripts/install.sh</code></pre>
       <h2>When something is not right</h2>
       <details><summary>The app does not open, or macOS says it is damaged or cannot be verified</summary><p>It was built on another Mac or downloaded. <a href="#install">Build it on your own Mac</a>.</p></details>
       <details><summary>It still says there is no Full Disk Access, although I turned it on</summary><p>Remove DiskClean from the list and add it again, as described under <a href="#permissions">Permissions</a>.</p></details>
-      <details><summary>The build stops with an error</summary><p>Install the latest updates for macOS and the command line tools (System Settings &gt; General &gt; Software Update), then run <code>scripts/install.sh</code> again. You need Swift 6, which comes with Xcode 16 or later. Run <code>swift --version</code> to check.</p></details>
+      <details><summary>The build stops with an error</summary><p>Install the latest updates for macOS and the command line tools (System Settings &gt; General &gt; Software Update), then run <code>scripts/install.sh</code> again. DiskClean is built and tested on macOS 27, and older versions may not work.</p></details>
       <details><summary>The free space did not grow after moving things to the Trash</summary><p>It grows when the Trash is emptied. In History, click Empty Only What This App Sent. If the space still does not change, a local Time Machine snapshot may be holding it. macOS frees that by itself when space runs low.</p></details>
       <details><summary>Less space was freed than shown</summary><p>Files copied on the same disk share their space until one of them changes. Deleting one of them frees little.</p></details>
       <details><summary>“This folder is on the startup disk”</summary><p>Moving things to another folder on the same disk frees nothing, so DiskClean refuses it. This includes iCloud Drive, Dropbox and Google Drive, whose folders are on your disk too.</p></details>

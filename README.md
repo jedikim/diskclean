@@ -15,10 +15,10 @@ A native macOS app that draws your disk as a map, tells you which items you can 
 
 ## Build and install
 
-There is no ready-made app to download, because it would not run: macOS blocks downloaded apps that Apple has not notarized. An app you build on your own Mac is not blocked. It takes one script and needs macOS 14 or later.
+There is no ready-made app to download, because it would not run: macOS blocks downloaded apps that Apple has not notarized. An app you build on your own Mac is not blocked. It takes one script. Use the latest macOS; it is built and tested on macOS 27.
 
 ```sh
-xcode-select --install          # Apple's command line tools. Skip this if you have them or Xcode 16 or later
+xcode-select --install          # Apple's command line tools. Skip this if you have them or the latest Xcode
 git clone https://github.com/jedikim/diskclean.git
 cd diskclean
 scripts/install.sh              # builds the app, puts it in Applications and opens it

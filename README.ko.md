@@ -15,10 +15,10 @@
 
 ## 빌드해서 설치하기
 
-완성된 앱은 내려받아도 실행되지 않아서 올려 두지 않았습니다. macOS가 Apple의 공증을 받지 않은 앱을 막기 때문입니다. 내 맥에서 직접 빌드한 앱은 막히지 않습니다. 스크립트 하나면 되고, macOS 14 이상이 필요합니다.
+완성된 앱은 내려받아도 실행되지 않아서 올려 두지 않았습니다. macOS가 Apple의 공증을 받지 않은 앱을 막기 때문입니다. 내 맥에서 직접 빌드한 앱은 막히지 않습니다. 스크립트 하나면 됩니다. 최신 macOS에서 쓰세요. macOS 27에서 만들고 시험했습니다.
 
 ```sh
-xcode-select --install          # Apple 명령줄 도구. 이미 있거나 Xcode 16 이상이 있으면 건너뛰세요
+xcode-select --install          # Apple 명령줄 도구. 이미 있거나 최신 Xcode가 있으면 건너뛰세요
 git clone https://github.com/jedikim/diskclean.git
 cd diskclean
 scripts/install.sh              # 앱을 빌드해 응용 프로그램 폴더에 넣고 엽니다
