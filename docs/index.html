@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiskClean manual</title>
+<meta name="description" content="How to install and use DiskClean, a free macOS app that shows what fills your disk and clears it safely.">
+<link rel="alternate" hreflang="ko" href="ko/">
+<link rel="icon" href="images/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="images/icon.png" alt="">
+    <strong>DiskClean</strong>
+    <nav><a href="ko/" lang="ko" hreflang="ko">한국어</a><a href="https://github.com/jedikim/diskclean">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>See what fills your Mac, then clear it safely</h1>
+    <p>DiskClean draws your disk as a map, says which items you can download or build again, and moves what you choose to the Trash or to your own external storage. You can put back anything it moved until you delete it for good.</p>
+    <div class="get">
+      <a class="button" href="#install">Build and install</a>
+      <span>Free and open source, for macOS 14 or later. You build it on your own Mac with one command</span>
+    </div>
+    <img class="screen" src="images/recommend-en.png" width="1653" height="1066" alt="DiskClean showing recommendations as a list on the left and as a map on the right">
+  </div>
+
+  <nav class="contents" aria-labelledby="contents">
+    <h2 id="contents">Contents</h2>
+    <p>Like in the app, the larger the tile, the more there is inside.</p>
+    <ol>
+      <li><a href="#install">Build and install</a></li>
+      <li><a href="#permissions">Permissions</a></li>
+      <li><a href="#scan">Scan and read the map</a></li>
+      <li><a href="#move">Move items away</a></li>
+      <li><a href="#storage">Set up external storage</a></li>
+      <li><a href="#history">History and putting things back</a></li>
+      <li><a href="#safety">What keeps your files safe</a></li>
+      <li><a href="#help">When something is not right</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="install">
+      <h2>Build and install</h2>
+      <div class="note"><p><b>There is no ready-made app to download, because it would not run.</b> macOS blocks downloaded apps that Apple has not notarized, and notarizing needs a paid developer account. An app you build on your own Mac is not blocked. You do not need to know how to program: copy the commands below.</p></div>
+      <ol>
+        <li>Open the Terminal app and install Apple’s command line tools. If macOS says they are already installed, or if you have Xcode, go on.
+          <pre><code>xcode-select --install</code></pre></li>
+        <li>Get the source and install the app. The first build takes a few minutes.
+          <pre><code>git clone https://github.com/jedikim/diskclean.git
+cd diskclean
+scripts/install.sh</code></pre></li>
+        <li>DiskClean opens from your Applications folder. Now <a href="#permissions">turn on Full Disk Access</a>.</li>
+      </ol>
+      <p>If you copied or received a built DiskClean from someone else, it will most likely not open, or macOS will call it damaged or unverified. Build it on your Mac instead.</p>
+
+      <h3>What the script does</h3>
+      <ul>
+        <li>It creates a signing certificate called “DiskClean Local Signing” in your login keychain. It stays on your Mac, and only this app uses it. It lets macOS recognize the app after you build it again, so you do not have to give it its permissions anew.</li>
+        <li>It builds the app and copies it to the Applications folder. If you may not write there, it uses the Applications folder in your home folder.</li>
+      </ul>
+      <p>If macOS asks whether <code>codesign</code> may use a key in your keychain, enter the password of your Mac and click <b>Always Allow</b>.</p>
+
+      <h3>Update</h3>
+      <p>Quit DiskClean, then run this in the <code>diskclean</code> folder:</p>
+      <pre><code>git pull
+scripts/install.sh</code></pre>
+
+      <h3>Remove</h3>
+      <p>Delete DiskClean from the Applications folder. Your records are in <code>~/Library/Application Support/DiskClean</code>. Before deleting them, put back what you still want from external storage. The certificate is in the Keychain Access app under “login”.</p>
+
+      <h3>Choose the language</h3>
+      <p>DiskClean follows the language of your Mac and speaks English and Korean. To set it for this app only, open System Settings &gt; General &gt; Language &amp; Region, go to Applications, and add DiskClean.</p>
+    </section>
+
+    <section id="permissions">
+      <h2>Permissions</h2>
+      <p>macOS lets an app read private folders only if you allow it. Only you can turn this on; the app cannot do it for you.</p>
+
+      <h3>Full Disk Access</h3>
+      <p>Without it, DiskClean cannot read Documents, Desktop, Downloads, the Trash and many app folders. Most of your files are there, so the map shows them as “Not accounted for”, and a bar at the top of the window tells you.</p>
+      <ol>
+        <li>Open System Settings &gt; Privacy &amp; Security &gt; <b>Full Disk Access</b>, or click <b>Open Settings</b> in that bar.</li>
+        <li>Turn on DiskClean. If it is not in the list, click +, and choose DiskClean in the Applications folder.</li>
+        <li><b>Quit DiskClean and open it again.</b> macOS applies the change only when the app starts.</li>
+        <li>Scan again.</li>
+      </ol>
+
+      <h3>It is turned on, but DiskClean still says it is not</h3>
+      <p>The list can hold an entry for an earlier build. It looks turned on, but macOS does not accept it for the current app.</p>
+      <ol>
+        <li>Quit DiskClean.</li>
+        <li>In the Full Disk Access list, select DiskClean and remove it with <b>−</b>. Turning it off and on is not enough.</li>
+        <li>Click <b>+</b>, choose DiskClean in the Applications folder, and turn it on.</li>
+        <li>Open DiskClean and scan.</li>
+      </ol>
+      <p>This happens after every build if the app was built without the certificate. <code>scripts/install.sh</code> takes care of that. If you use <code>scripts/build-app.sh</code> directly, run <code>scripts/make-signing-cert.sh</code> once before it.</p>
+
+      <h3>Other questions macOS may ask</h3>
+      <div class="table"><table>
+        <thead><tr><th>macOS asks about</th><th>Why</th><th>To change it later</th></tr></thead>
+        <tbody>
+          <tr><th>Files on a removable volume</th><td>Your external drive</td><td>Privacy &amp; Security &gt; Files &amp; Folders</td></tr>
+          <tr><th>Files on a network volume</th><td>Your NAS or shared folder</td><td>Privacy &amp; Security &gt; Files &amp; Folders</td></tr>
+          <tr><th>Devices on your local network</th><td>Finding and connecting to the NAS</td><td>Privacy &amp; Security &gt; Local Network</td></tr>
+          <tr><th>Name and password of a server</th><td>Signing in to the NAS. macOS keeps them in your keychain; DiskClean never sees them</td><td>Keychain Access</td></tr>
+        </tbody>
+      </table></div>
+      <p>If you clicked Don’t Allow by mistake, turn it on in the place given in the last column and reopen DiskClean.</p>
+
+      <h3>Items that cannot be moved even so</h3>
+      <p>DiskClean does not use administrator rights. Files that belong to the system or another user stay where they are, and so do items locked in Finder. Unlock those under File &gt; Get Info.</p>
+    </section>
+
+    <section id="scan">
+      <h2>Scan and read the map</h2>
+      <p>Click Scan, or press <kbd>⌘R</kbd>. A scan only reads. It takes about a minute for a few million files, and nothing moves until you choose it.</p>
+      <p><b>Recommendations</b> (<kbd>⌘1</kbd>) lists what you can probably do without, grouped by how easy it is to get back. Things you deleted before that have come back are at the top.</p>
+      <p><b>Disk Map</b> (<kbd>⌘2</kbd>) shows everything. The area of a tile is its size on the disk.</p>
+      <figure>
+        <img class="screen" src="images/map-en.png" width="1653" height="1066" loading="lazy" alt="The disk map, with folders as tiles proportional to their size">
+        <figcaption>Click a tile to see why it was judged that way and what kinds of files are inside. Double-click to go inside, and use the path at the top to go back up. ⌘-click selects a tile for cleanup.</figcaption>
+      </figure>
+      <h3>What the colors mean</h3>
+      <div class="table"><table>
+        <thead><tr><th>Category</th><th>What it is</th><th>When you move it</th></tr></thead>
+        <tbody>
+          <tr><th><span class="swatch green"></span>Re-downloadable</th><td>Caches, packages and build results that programs fetch or build again</td><td>Moves right away, and you can undo it</td></tr>
+          <tr><th><span class="swatch blue"></span>Test &amp; generated</th><td>Test results, logs, renders and other output</td><td>Shows you what is inside first</td></tr>
+          <tr><th><span class="swatch orange"></span>Needs review</th><td>May be fine to delete, but only you can tell</td><td>Shows you what is inside first</td></tr>
+          <tr><th><span class="swatch"></span>Important</th><td>Documents, chat histories, app data, Git repositories</td><td>You have to tick each item yourself</td></tr>
+          <tr><th><span class="swatch"></span>Locked</th><td>System files and standard folders such as Documents itself</td><td>Cannot be moved</td></tr>
+        </tbody>
+      </table></div>
+      <p>Only recommended items have a color. A gray folder is one DiskClean could not judge, so look inside before deciding.</p>
+      <p>“Not accounted for” is space DiskClean could not see: folders without permission, system volumes and snapshots. It does not go to zero even with Full Disk Access.</p>
+    </section>
+
+    <section id="move">
+      <h2>Move items away</h2>
+      <p>Tick items in the list or ⌘-click tiles, then choose one of the two buttons at the bottom.</p>
+      <div class="table"><table>
+        <thead><tr><th></th><th>Move to Trash</th><th>Move to External Storage</th></tr></thead>
+        <tbody>
+          <tr><th>Speed</th><td>Instant</td><td>As fast as the drive or network; everything is copied and read back</td></tr>
+          <tr><th>Space</th><td>Freed when you empty the Trash</td><td>Freed right away</td></tr>
+          <tr><th>Good for</th><td>Things you are sure about</td><td>Large things you might want again</td></tr>
+          <tr><th>Setup</th><td>None</td><td><a href="#storage">Choose a drive or share once</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>For anything that may be hard to get back, DiskClean first looks inside and shows what it found.</p>
+      <figure class="sheet">
+        <img src="images/review-en.png" width="940" height="800" loading="lazy" alt="The review sheet listing items with check boxes">
+        <figcaption>Items with a warning start out unticked: uncommitted or unpushed Git work, keys, databases, many documents, recent changes, or AI models you may have trained yourself.</figcaption>
+      </figure>
+    </section>
+
+    <section id="storage">
+      <h2>Set up external storage</h2>
+      <p>External storage is a folder outside your Mac: on a USB drive, an SSD, a NAS, or a folder shared by another computer. You choose it once. DiskClean makes a <code>DiskClean Archive</code> folder there and sorts what you move by date.</p>
+      <p>Click the drive button in the toolbar, or open DiskClean &gt; Settings (<kbd>⌘,</kbd>).</p>
+      <figure class="sheet">
+        <img src="images/setup-en.png" width="860" height="600" loading="lazy" alt="The external storage window with buttons to choose a folder or connect to a server">
+      </figure>
+
+      <h3>On a USB drive or SSD</h3>
+      <ol>
+        <li>Connect the drive and wait until it appears in Finder.</li>
+        <li>In DiskClean, click <b>Choose Folder…</b> and choose the drive or a folder on it.</li>
+        <li>DiskClean writes a small test file, reads it back and deletes it. When it says “Connected”, you are done.</li>
+      </ol>
+      <div class="table"><table>
+        <thead><tr><th>Format of the drive</th><th>Works?</th></tr></thead>
+        <tbody>
+          <tr><th>APFS, Mac OS Extended</th><td>Yes. Best if you only use the drive with Macs</td></tr>
+          <tr><th>exFAT</th><td>Yes. Choose this if you also use the drive with Windows</td></tr>
+          <tr><th>FAT32</th><td>Yes, but not for items of 4 GB or more</td></tr>
+          <tr><th>NTFS</th><td>No. macOS can only read it</td></tr>
+        </tbody>
+      </table></div>
+      <p>You can see the format in Finder: select the drive and choose File &gt; Get Info. To change it, use Disk Utility. That erases the drive.</p>
+
+      <h3>On a NAS</h3>
+      <ol>
+        <li>In the settings of your NAS, turn on SMB (often called Windows file sharing) and create a shared folder that your account may write to.</li>
+        <li>In DiskClean, type the address under “NAS or shared folder”, such as <code>smb://nas.local/backup</code>, and click <b>Connect</b>. The first part is the name or IP address of the NAS, the second the name of the shared folder.</li>
+        <li>macOS asks for the name and password of your NAS account. Let it remember the password in your keychain, so DiskClean can connect by itself next time.</li>
+      </ol>
+      <p>If you do not know the address, connect in Finder first: click the NAS under Network, sign in, and open the shared folder. Then use <b>Choose Folder…</b> in DiskClean. This is also how you choose a folder inside a share.</p>
+
+      <h3>On another Mac</h3>
+      <ol>
+        <li>On the other Mac, open System Settings &gt; General &gt; Sharing and turn on File Sharing.</li>
+        <li>Click the info button next to it, add the folder under Shared Folders, and give your user Read &amp; Write.</li>
+        <li>On this Mac, connect to it like a NAS. The address is <code>smb://</code>, the name shown in the Sharing settings, and the folder.</li>
+      </ol>
+
+      <h3>What happens during a move</h3>
+      <ol>
+        <li>The item is copied. A folder becomes a single <code>.tar</code> file, which keeps permissions, links and dates and is faster than many small files.</li>
+        <li>The copy is read back from the storage and compared with what was written (SHA-256).</li>
+        <li>The original is checked once more. If any file changed in the meantime, or a program is still writing to it, it stays.</li>
+        <li>Only then is the original deleted.</li>
+      </ol>
+      <p>If the connection drops or the app quits halfway, the original stays, or the record says exactly where the copy is. DiskClean settles the rest the next time you open it.</p>
+
+      <h3>Changing to another place</h3>
+      <p>Choose the new folder in the same window. New items go there from then on. Each record remembers its own storage, so earlier items can still be put back, as long as that drive or share can be connected.</p>
+      <p>If you renamed the folder, or your NAS has a new name or address, choose the folder again here. DiskClean then looks for your earlier archives there and links them again.</p>
+      <div class="note"><p>Archives are ordinary files. Without DiskClean, you can open a <code>.tar</code> by double-clicking it in Finder. Do not rename or move files inside <code>DiskClean Archive</code>, or DiskClean will not find them.</p></div>
+    </section>
+
+    <section id="history">
+      <h2>History and putting things back</h2>
+      <p><b>History</b> (<kbd>⌘3</kbd>) keeps a record of everything you moved, even after the files are gone: where it was, how large it was, why it was recommended, and the 300 largest files inside. You can search by path or by a file that was inside.</p>
+      <figure>
+        <img class="screen" src="images/history-en.png" width="1653" height="1066" loading="lazy" alt="The history with a list of moved items">
+      </figure>
+      <ul>
+        <li><b>Put Back</b> returns an item to where it was. It never overwrites something that is there now. An item from external storage is verified first, and its archive is deleted afterwards.</li>
+        <li><b>Delete Permanently</b> deletes the item from the Trash or the storage. This cannot be undone. The record stays.</li>
+        <li><b>Empty Only What This App Sent</b> frees the space without touching other things in your Trash.</li>
+      </ul>
+      <p>The records also help next time: folders you delete again and again move to the top of the recommendations.</p>
+    </section>
+
+    <section id="safety">
+      <h2>What keeps your files safe</h2>
+      <ul>
+        <li>Nothing is deleted automatically or on a schedule.</li>
+        <li>System files, your home folder and its standard folders cannot be moved as a whole.</li>
+        <li>Right before a move, the item is checked again. If it was replaced since the scan, it stays.</li>
+        <li>DiskClean never asks for administrator rights.</li>
+        <li>Nothing leaves your Mac except what you move to your own storage. There is no account, no tracking and no update check. The records are in <code>~/Library/Application Support/DiskClean</code>.</li>
+      </ul>
+      <div class="note"><p>No cleanup app replaces a backup. An archive in external storage is the only copy once the original is gone, so keep important things in a second place too.</p></div>
+    </section>
+
+    <section id="help">
+      <h2>When something is not right</h2>
+      <details><summary>The app does not open, or macOS says it is damaged or cannot be verified</summary><p>It was built on another Mac or downloaded. <a href="#install">Build it on your own Mac</a>.</p></details>
+      <details><summary>It still says there is no Full Disk Access, although I turned it on</summary><p>Remove DiskClean from the list and add it again, as described under <a href="#permissions">Permissions</a>.</p></details>
+      <details><summary>The build stops with an error</summary><p>Install the latest updates for macOS and the command line tools (System Settings &gt; General &gt; Software Update), then run <code>scripts/install.sh</code> again. You need Swift 6, which comes with Xcode 16 or later. Run <code>swift --version</code> to check.</p></details>
+      <details><summary>The free space did not grow after moving things to the Trash</summary><p>It grows when the Trash is emptied. In History, click Empty Only What This App Sent. If the space still does not change, a local Time Machine snapshot may be holding it. macOS frees that by itself when space runs low.</p></details>
+      <details><summary>Less space was freed than shown</summary><p>Files copied on the same disk share their space until one of them changes. Deleting one of them frees little.</p></details>
+      <details><summary>“This folder is on the startup disk”</summary><p>Moving things to another folder on the same disk frees nothing, so DiskClean refuses it. This includes iCloud Drive, Dropbox and Google Drive, whose folders are on your disk too.</p></details>
+      <details><summary>“The archive was not found at …”</summary><p>The drive or share is connected, but the archive is not in its folder. If you renamed or moved the folder, <a href="#storage">choose it again</a> under External Storage.</p></details>
+      <details><summary>Connecting to the NAS fails</summary><p>Try the same address in Finder with Go &gt; Connect to Server. If that fails too, check that the NAS is on, that both are on the same network, and that SMB is turned on. If macOS asked whether DiskClean may find devices on your local network, allow it in System Settings &gt; Privacy &amp; Security &gt; Local Network.</p></details>
+      <details><summary>“… is using it, so the original was kept”</summary><p>That program is still writing to the item. Quit it and move the item again.</p></details>
+      <details><summary>An item shows “In progress” or “Failed” in the history</summary><p>Select it to read what happened and where the files are. If storage was not reachable, connect it and reopen DiskClean, which then finishes the work.</p></details>
+      <p style="margin-top: 22px">Something else? <a href="https://github.com/jedikim/diskclean/issues">Open an issue on GitHub</a>. Leave private paths and file names out of screenshots.</p>
+    </section>
+
+  </main>
+
+  <footer>DiskClean is <a href="https://github.com/jedikim/diskclean">open source</a> under the MIT license and comes without warranty.</footer>
+</div>
+<script src="map.js"></script>
+</body>
+</html>

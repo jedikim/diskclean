@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DiskClean 사용 설명서</title>
+<meta name="description" content="디스크를 채운 것을 보여주고 안전하게 비우는 무료 macOS 앱 DiskClean의 설치와 사용 방법입니다.">
+<link rel="alternate" hreflang="en" href="../">
+<link rel="icon" href="../images/icon.png">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <img src="../images/icon.png" alt="">
+    <strong>DiskClean</strong>
+    <nav><a href="../" lang="en" hreflang="en">English</a><a href="https://github.com/jedikim/diskclean">GitHub</a></nav>
+  </header>
+
+  <div class="hero">
+    <h1>맥을 채운 것을 한눈에 보고, 안전하게 비우세요</h1>
+    <p>DiskClean은 디스크를 지도로 그리고, 다시 받거나 만들 수 있는 것을 알려 줍니다. 고른 항목은 휴지통이나 내 외부 스토리지로 옮기며, 옮긴 것은 영구히 지우기 전까지 되돌릴 수 있습니다.</p>
+    <div class="get">
+      <a class="button" href="#install">빌드해서 설치하기</a>
+      <span>무료 오픈소스, macOS 14 이상. 내 맥에서 명령 하나로 빌드합니다</span>
+    </div>
+    <img class="screen" src="../images/recommend-ko.png" width="1653" height="1066" alt="왼쪽에는 추천 목록, 오른쪽에는 크기 비례 지도가 있는 DiskClean 화면">
+  </div>
+
+  <nav class="contents" aria-labelledby="contents">
+    <h2 id="contents">차례</h2>
+    <p>앱의 지도처럼, 칸이 클수록 내용이 많습니다.</p>
+    <ol>
+      <li><a href="#install">빌드해서 설치하기</a></li>
+      <li><a href="#permissions">권한</a></li>
+      <li><a href="#scan">스캔하고 지도 읽기</a></li>
+      <li><a href="#move">항목 옮기기</a></li>
+      <li><a href="#storage">외부 스토리지 설정</a></li>
+      <li><a href="#history">삭제 기록과 되돌리기</a></li>
+      <li><a href="#safety">파일을 지키는 방법</a></li>
+      <li><a href="#help">문제가 생겼을 때</a></li>
+    </ol>
+  </nav>
+
+  <main>
+    <section id="install">
+      <h2>빌드해서 설치하기</h2>
+      <div class="note"><p><b>완성된 앱은 내려받아도 실행되지 않아서 따로 올려 두지 않았습니다.</b> macOS는 Apple의 공증을 받지 않은 앱을 내려받으면 막는데, 공증에는 유료 개발자 계정이 필요합니다. 내 맥에서 직접 빌드한 앱은 막히지 않습니다. 프로그래밍을 몰라도 아래 명령을 복사해 넣으면 됩니다.</p></div>
+      <ol>
+        <li>터미널 앱을 열고 Apple의 명령줄 도구를 설치하세요. 이미 설치되어 있다고 나오거나 Xcode가 있으면 넘어가세요.
+          <pre><code>xcode-select --install</code></pre></li>
+        <li>소스를 받아 앱을 설치하세요. 처음 빌드할 때는 몇 분 걸립니다.
+          <pre><code>git clone https://github.com/jedikim/diskclean.git
+cd diskclean
+scripts/install.sh</code></pre></li>
+        <li>응용 프로그램 폴더의 DiskClean이 열립니다. 이제 <a href="#permissions">전체 디스크 접근 권한을 켜세요</a>.</li>
+      </ol>
+      <p>다른 사람이 빌드한 DiskClean을 받거나 복사해 오면 대부분 열리지 않고, 손상되었거나 확인할 수 없는 앱이라고 나옵니다. 그럴 때는 내 맥에서 직접 빌드하세요.</p>
+
+      <h3>스크립트가 하는 일</h3>
+      <ul>
+        <li>로그인 키체인에 ‘DiskClean Local Signing’이라는 서명 인증서를 만듭니다. 이 맥에만 남고 이 앱에만 씁니다. 이 인증서가 있으면 다시 빌드해도 macOS가 같은 앱으로 알아봐서, 권한을 다시 주지 않아도 됩니다.</li>
+        <li>앱을 빌드해 응용 프로그램 폴더에 넣습니다. 그 폴더에 쓸 수 없으면 홈 폴더 안의 응용 프로그램 폴더에 넣습니다.</li>
+      </ul>
+      <p><code>codesign</code>이 키체인의 키를 쓰도록 허용할지 macOS가 물으면, 맥의 암호를 넣고 <b>항상 허용</b>을 누르세요.</p>
+
+      <h3>업데이트</h3>
+      <p>DiskClean을 끄고 <code>diskclean</code> 폴더에서 이 명령을 실행하세요.</p>
+      <pre><code>git pull
+scripts/install.sh</code></pre>
+
+      <h3>삭제</h3>
+      <p>응용 프로그램 폴더에서 DiskClean을 지우세요. 기록은 <code>~/Library/Application Support/DiskClean</code>에 있습니다. 기록을 지우기 전에, 외부 스토리지에 보관한 것 가운데 필요한 것을 먼저 되돌리세요. 인증서는 키체인 접근 앱의 ‘로그인’에 있습니다.</p>
+
+      <h3>언어 고르기</h3>
+      <p>DiskClean은 맥의 언어를 따르며 영어와 한국어를 지원합니다. 이 앱만 따로 정하려면 시스템 설정 &gt; 일반 &gt; 언어 및 지역의 응용 프로그램에서 DiskClean을 추가하세요.</p>
+    </section>
+
+    <section id="permissions">
+      <h2>권한</h2>
+      <p>macOS는 사용자가 허락한 앱만 개인 폴더를 읽게 합니다. 이 권한은 직접 켜야 하며, 앱이 대신 켤 수 없습니다.</p>
+
+      <h3>전체 디스크 접근 권한</h3>
+      <p>이 권한이 없으면 문서, 데스크탑, 다운로드, 휴지통과 여러 앱 폴더를 읽지 못합니다. 파일은 대부분 여기에 있어서, 지도에 ‘확인 못함’으로 나오고 창 위쪽에 안내가 보입니다.</p>
+      <ol>
+        <li>시스템 설정 &gt; 개인정보 보호 및 보안 &gt; <b>전체 디스크 접근 권한</b>을 여세요. 창 위쪽 안내의 <b>설정 열기</b>를 눌러도 됩니다.</li>
+        <li>DiskClean을 켜세요. 목록에 없으면 +를 누르고 응용 프로그램 폴더의 DiskClean을 고르세요.</li>
+        <li><b>DiskClean을 끈 뒤 다시 여세요.</b> macOS는 앱을 새로 열 때만 바뀐 권한을 적용합니다.</li>
+        <li>다시 스캔하세요.</li>
+      </ol>
+
+      <h3>켜져 있는데도 권한이 없다고 나올 때</h3>
+      <p>목록에 예전에 빌드한 앱의 항목이 남아 있을 수 있습니다. 켜진 것처럼 보이지만 macOS는 지금 앱의 권한으로 인정하지 않습니다.</p>
+      <ol>
+        <li>DiskClean을 끄세요.</li>
+        <li>전체 디스크 접근 권한 목록에서 DiskClean을 고르고 <b>−</b>로 지우세요. 껐다 켜는 것만으로는 안 됩니다.</li>
+        <li><b>+</b>를 누르고 응용 프로그램 폴더의 DiskClean을 골라 켜세요.</li>
+        <li>DiskClean을 열고 스캔하세요.</li>
+      </ol>
+      <p>인증서 없이 빌드하면 빌드할 때마다 이런 일이 생깁니다. <code>scripts/install.sh</code>를 쓰면 인증서까지 알아서 만듭니다. <code>scripts/build-app.sh</code>를 직접 쓴다면 먼저 <code>scripts/make-signing-cert.sh</code>를 한 번 실행하세요.</p>
+
+      <h3>macOS가 따로 물어볼 수 있는 것</h3>
+      <div class="table"><table>
+        <thead><tr><th>macOS가 묻는 것</th><th>이유</th><th>나중에 바꾸는 곳</th></tr></thead>
+        <tbody>
+          <tr><th>이동식 볼륨의 파일</th><td>외장 드라이브에 보관하려고</td><td>개인정보 보호 및 보안 &gt; 파일 및 폴더</td></tr>
+          <tr><th>네트워크 볼륨의 파일</th><td>NAS나 공유 폴더에 보관하려고</td><td>개인정보 보호 및 보안 &gt; 파일 및 폴더</td></tr>
+          <tr><th>로컬 네트워크의 기기</th><td>NAS를 찾아 연결하려고</td><td>개인정보 보호 및 보안 &gt; 로컬 네트워크</td></tr>
+          <tr><th>서버의 이름과 암호</th><td>NAS에 로그인하려고. macOS가 키체인에 보관하며 DiskClean은 볼 수 없습니다</td><td>키체인 접근</td></tr>
+        </tbody>
+      </table></div>
+      <p>실수로 ‘허용 안 함’을 눌렀다면 표의 마지막 칸에 적힌 곳에서 켜고 DiskClean을 다시 여세요.</p>
+
+      <h3>권한을 켜도 옮길 수 없는 것</h3>
+      <p>DiskClean은 관리자 권한을 쓰지 않습니다. 시스템이나 다른 사용자의 파일, Finder에서 잠근 항목은 그대로 둡니다. 잠근 항목은 파일 &gt; 정보 가져오기에서 풀 수 있습니다.</p>
+    </section>
+
+    <section id="scan">
+      <h2>스캔하고 지도 읽기</h2>
+      <p>‘스캔’을 누르거나 <kbd>⌘R</kbd>을 누르세요. 스캔은 읽기만 합니다. 파일 수백만 개에 1분쯤 걸리고, 고르기 전에는 아무것도 옮기지 않습니다.</p>
+      <p><b>정리 추천</b>(<kbd>⌘1</kbd>)에는 없어도 될 만한 것이 나옵니다. 얼마나 쉽게 되찾을 수 있는지에 따라 묶여 있고, 예전에 지웠는데 다시 생긴 것이 맨 위에 있습니다.</p>
+      <p><b>전체 지도</b>(<kbd>⌘2</kbd>)에는 모든 것이 나옵니다. 칸의 넓이가 디스크에서 차지하는 크기입니다.</p>
+      <figure>
+        <img class="screen" src="../images/map-ko.png" width="1653" height="1066" loading="lazy" alt="폴더를 크기에 비례한 칸으로 보여주는 전체 지도">
+        <figcaption>칸을 클릭하면 그렇게 판단한 이유와 안에 든 파일 종류가 보입니다. 두 번 클릭하면 안으로 들어가고, 위쪽 경로로 다시 올라갑니다. ⌘클릭하면 정리할 항목으로 고릅니다.</figcaption>
+      </figure>
+      <h3>색의 뜻</h3>
+      <div class="table"><table>
+        <thead><tr><th>분류</th><th>어떤 것인가</th><th>옮길 때</th></tr></thead>
+        <tbody>
+          <tr><th><span class="swatch green"></span>다시 받을 수 있음</th><td>프로그램이 다시 받거나 만드는 캐시, 패키지, 빌드 결과</td><td>바로 옮기고, 되돌릴 수 있습니다</td></tr>
+          <tr><th><span class="swatch blue"></span>테스트·생성물</th><td>테스트 결과, 로그, 렌더링 같은 결과물</td><td>먼저 내용을 보여줍니다</td></tr>
+          <tr><th><span class="swatch orange"></span>확인 필요</th><td>지워도 될 수 있지만 본인만 알 수 있는 것</td><td>먼저 내용을 보여줍니다</td></tr>
+          <tr><th><span class="swatch"></span>중요</th><td>문서, 대화 기록, 앱 데이터, Git 저장소</td><td>항목마다 직접 체크해야 옮깁니다</td></tr>
+          <tr><th><span class="swatch"></span>잠금</th><td>시스템 파일, 그리고 문서 폴더 자체 같은 기본 폴더</td><td>옮길 수 없습니다</td></tr>
+        </tbody>
+      </table></div>
+      <p>추천하는 것에만 색이 있습니다. 회색 폴더는 DiskClean이 판단하지 못한 것이니, 안을 보고 정하세요.</p>
+      <p>‘확인 못함’은 DiskClean이 볼 수 없던 공간입니다. 권한이 없는 폴더, 시스템 볼륨, 스냅샷이 들어 있어서, 전체 디스크 접근 권한을 켜도 0이 되지는 않습니다.</p>
+    </section>
+
+    <section id="move">
+      <h2>항목 옮기기</h2>
+      <p>목록에서 체크하거나 지도에서 ⌘클릭한 뒤, 아래쪽의 두 버튼 가운데 하나를 누르세요.</p>
+      <div class="table"><table>
+        <thead><tr><th></th><th>휴지통으로 옮기기</th><th>외부 스토리지로 옮기기</th></tr></thead>
+        <tbody>
+          <tr><th>속도</th><td>바로 끝납니다</td><td>드라이브나 네트워크 속도만큼 걸립니다. 전부 복사하고 다시 읽어 확인합니다</td></tr>
+          <tr><th>공간</th><td>휴지통을 비울 때 생깁니다</td><td>바로 생깁니다</td></tr>
+          <tr><th>알맞은 것</th><td>지워도 된다고 확신하는 것</td><td>다시 필요할지 모르는 큰 것</td></tr>
+          <tr><th>준비</th><td>필요 없음</td><td><a href="#storage">드라이브나 공유 폴더를 한 번 고릅니다</a></td></tr>
+        </tbody>
+      </table></div>
+      <p>되찾기 어려울 수 있는 항목은 DiskClean이 먼저 안을 살펴보고 무엇이 있는지 보여줍니다.</p>
+      <figure class="sheet">
+        <img src="../images/review-ko.png" width="940" height="800" loading="lazy" alt="항목마다 체크 상자가 있는 확인 화면">
+        <figcaption>주의할 것이 있으면 체크가 꺼진 채로 나옵니다. 커밋하거나 푸시하지 않은 Git 작업, 키, 데이터베이스, 많은 문서, 최근에 바뀐 파일, 직접 학습했을 수 있는 AI 모델이 그런 경우입니다.</figcaption>
+      </figure>
+    </section>
+
+    <section id="storage">
+      <h2>외부 스토리지 설정</h2>
+      <p>외부 스토리지는 맥 밖에 있는 폴더입니다. USB 드라이브, SSD, NAS, 다른 컴퓨터가 공유한 폴더를 쓸 수 있고, 한 번만 고르면 됩니다. DiskClean은 그곳에 <code>DiskClean Archive</code> 폴더를 만들고 옮긴 것을 날짜별로 정리합니다.</p>
+      <p>도구 막대의 드라이브 버튼을 누르거나 DiskClean &gt; 설정(<kbd>⌘,</kbd>)을 여세요.</p>
+      <figure class="sheet">
+        <img src="../images/setup-ko.png" width="860" height="600" loading="lazy" alt="폴더를 고르거나 서버에 연결하는 외부 스토리지 설정 화면">
+      </figure>
+
+      <h3>USB 드라이브나 SSD</h3>
+      <ol>
+        <li>드라이브를 연결하고 Finder에 나타날 때까지 기다리세요.</li>
+        <li>DiskClean에서 <b>폴더 선택…</b>을 누르고 드라이브나 그 안의 폴더를 고르세요.</li>
+        <li>DiskClean이 작은 시험 파일을 써서 다시 읽어 보고 지웁니다. ‘연결됨’이라고 나오면 끝입니다.</li>
+      </ol>
+      <div class="table"><table>
+        <thead><tr><th>드라이브 형식</th><th>쓸 수 있나</th></tr></thead>
+        <tbody>
+          <tr><th>APFS, Mac OS 확장</th><td>예. 맥에서만 쓰는 드라이브라면 가장 좋습니다</td></tr>
+          <tr><th>exFAT</th><td>예. Windows에서도 쓰는 드라이브라면 이 형식을 고르세요</td></tr>
+          <tr><th>FAT32</th><td>예. 단, 4GB 이상인 항목은 담을 수 없습니다</td></tr>
+          <tr><th>NTFS</th><td>아니요. macOS에서는 읽기만 됩니다</td></tr>
+        </tbody>
+      </table></div>
+      <p>형식은 Finder에서 드라이브를 고르고 파일 &gt; 정보 가져오기를 누르면 보입니다. 바꾸려면 디스크 유틸리티를 쓰는데, 이때 드라이브의 내용은 모두 지워집니다.</p>
+
+      <h3>NAS</h3>
+      <ol>
+        <li>NAS 설정에서 SMB(‘Windows 파일 공유’라고도 합니다)를 켜고, 내 계정이 쓸 수 있는 공유 폴더를 만드세요.</li>
+        <li>DiskClean의 ‘NAS 또는 공유 폴더’에 <code>smb://nas.local/backup</code> 같은 주소를 적고 <b>연결</b>을 누르세요. 앞부분은 NAS의 이름이나 IP 주소, 뒷부분은 공유 폴더 이름입니다.</li>
+        <li>macOS가 NAS 계정의 이름과 암호를 묻습니다. 암호를 키체인에 저장하면 다음부터는 DiskClean이 알아서 연결합니다.</li>
+      </ol>
+      <p>주소를 모르면 먼저 Finder에서 연결하세요. 네트워크에서 NAS를 클릭해 로그인하고 공유 폴더를 연 다음, DiskClean에서 <b>폴더 선택…</b>을 누르면 됩니다. 공유 폴더 안의 다른 폴더를 고를 때도 이렇게 합니다.</p>
+
+      <h3>다른 맥</h3>
+      <ol>
+        <li>다른 맥에서 시스템 설정 &gt; 일반 &gt; 공유를 열고 파일 공유를 켜세요.</li>
+        <li>옆의 정보 버튼을 눌러 공유 폴더에 폴더를 추가하고, 내 사용자를 ‘읽기 및 쓰기’로 정하세요.</li>
+        <li>이 맥에서 NAS처럼 연결하세요. 주소는 <code>smb://</code> 뒤에 공유 설정에 나온 이름과 폴더 이름을 붙인 것입니다.</li>
+      </ol>
+
+      <h3>옮길 때 일어나는 일</h3>
+      <ol>
+        <li>항목을 복사합니다. 폴더는 <code>.tar</code> 파일 하나로 묶습니다. 권한, 링크, 날짜가 그대로 남고, 작은 파일이 많을 때도 빠릅니다.</li>
+        <li>스토리지에 쓴 사본을 다시 읽어 내용이 같은지 비교합니다(SHA-256).</li>
+        <li>원본을 한 번 더 확인합니다. 그동안 바뀐 파일이 있거나 다른 프로그램이 쓰는 중이면 원본을 그대로 둡니다.</li>
+        <li>여기까지 통과해야 원본을 지웁니다.</li>
+      </ol>
+      <p>도중에 연결이 끊기거나 앱이 꺼지면 원본이 남아 있거나, 사본이 어디 있는지 기록에 나옵니다. 나머지는 다음에 앱을 켤 때 정리합니다.</p>
+
+      <h3>다른 곳으로 바꾸기</h3>
+      <p>같은 화면에서 새 폴더를 고르세요. 그때부터 새 항목은 그곳으로 갑니다. 기록마다 보관한 곳을 기억하므로, 그 드라이브나 공유 폴더를 연결할 수 있으면 예전 항목도 되돌릴 수 있습니다.</p>
+      <p>폴더 이름을 바꿨거나 NAS의 이름이나 주소가 달라졌다면 여기서 폴더를 다시 고르세요. DiskClean이 그곳에서 예전 보관본을 찾아 다시 연결합니다.</p>
+      <div class="note"><p>보관본은 보통 파일입니다. DiskClean이 없어도 Finder에서 <code>.tar</code>를 두 번 클릭하면 열립니다. 다만 <code>DiskClean Archive</code> 안의 파일 이름을 바꾸거나 옮기면 DiskClean이 찾지 못합니다.</p></div>
+    </section>
+
+    <section id="history">
+      <h2>삭제 기록과 되돌리기</h2>
+      <p><b>삭제 기록</b>(<kbd>⌘3</kbd>)에는 옮긴 모든 것이 파일이 사라진 뒤에도 남습니다. 있던 자리, 크기, 추천한 이유, 안에 있던 큰 파일 300개까지 볼 수 있습니다. 경로나 안에 있던 파일 이름으로 찾을 수도 있습니다.</p>
+      <figure>
+        <img class="screen" src="../images/history-ko.png" width="1653" height="1066" loading="lazy" alt="옮긴 항목이 나열된 삭제 기록 화면">
+      </figure>
+      <ul>
+        <li><b>되돌리기</b>를 누르면 항목이 있던 자리로 돌아갑니다. 그 자리에 지금 다른 것이 있으면 덮어쓰지 않습니다. 외부 스토리지에 있던 것은 먼저 내용을 확인하고, 되돌린 뒤에 보관본을 지웁니다.</li>
+        <li><b>영구 삭제</b>는 휴지통이나 스토리지에서 항목을 지웁니다. 되돌릴 수 없으며, 기록은 남습니다.</li>
+        <li><b>이 앱이 보낸 것만 비우기</b>는 휴지통의 다른 파일은 건드리지 않고 공간을 비웁니다.</li>
+      </ul>
+      <p>기록은 다음 정리에도 쓰입니다. 자주 지우는 폴더는 추천 목록의 맨 위로 올라옵니다.</p>
+    </section>
+
+    <section id="safety">
+      <h2>파일을 지키는 방법</h2>
+      <ul>
+        <li>자동으로 지우거나 예약해서 지우지 않습니다.</li>
+        <li>시스템 파일, 홈 폴더, 문서 같은 기본 폴더는 통째로 옮길 수 없습니다.</li>
+        <li>옮기기 직전에 항목을 다시 확인합니다. 스캔한 뒤에 다른 것으로 바뀌었으면 그대로 둡니다.</li>
+        <li>관리자 권한을 요구하지 않습니다.</li>
+        <li>내 스토리지로 옮기는 것 말고는 아무것도 맥 밖으로 나가지 않습니다. 계정, 추적, 업데이트 확인이 없습니다. 기록은 <code>~/Library/Application Support/DiskClean</code>에 있습니다.</li>
+      </ul>
+      <div class="note"><p>정리 앱은 백업을 대신하지 못합니다. 원본을 지운 뒤에는 외부 스토리지의 보관본이 하나뿐인 사본이니, 중요한 것은 다른 곳에도 두세요.</p></div>
+    </section>
+
+    <section id="help">
+      <h2>문제가 생겼을 때</h2>
+      <details><summary>앱이 열리지 않거나, 손상되었거나 확인할 수 없는 앱이라고 나옵니다</summary><p>다른 맥에서 빌드했거나 내려받은 앱입니다. <a href="#install">내 맥에서 직접 빌드</a>하세요.</p></details>
+      <details><summary>전체 디스크 접근 권한을 켰는데도 없다고 나옵니다</summary><p><a href="#permissions">권한</a>에 적힌 대로 목록에서 DiskClean을 지우고 다시 추가하세요.</p></details>
+      <details><summary>빌드가 오류로 멈춥니다</summary><p>시스템 설정 &gt; 일반 &gt; 소프트웨어 업데이트에서 macOS와 명령줄 도구를 최신으로 올린 뒤 <code>scripts/install.sh</code>를 다시 실행하세요. Xcode 16 이상에 들어 있는 Swift 6이 필요하며, <code>swift --version</code>으로 확인할 수 있습니다.</p></details>
+      <details><summary>휴지통으로 옮겼는데 여유 공간이 늘지 않습니다</summary><p>공간은 휴지통을 비워야 늘어납니다. 삭제 기록에서 ‘이 앱이 보낸 것만 비우기’를 누르세요. 그래도 늘지 않으면 Time Machine의 로컬 스냅샷이 잡고 있을 수 있는데, 공간이 부족해지면 macOS가 알아서 비웁니다.</p></details>
+      <details><summary>표시된 크기보다 공간이 적게 늘었습니다</summary><p>같은 디스크에서 복사한 파일은 둘 중 하나가 바뀌기 전까지 공간을 나눠 씁니다. 그래서 하나만 지우면 공간이 거의 늘지 않습니다.</p></details>
+      <details><summary>‘이 폴더는 시동 디스크에 있어…’라고 나옵니다</summary><p>같은 디스크의 다른 폴더로 옮기면 공간이 늘지 않아서 받지 않습니다. iCloud Drive, Dropbox, Google Drive 폴더도 실제로는 이 디스크에 있습니다.</p></details>
+      <details><summary>‘보관본을 찾지 못했습니다’라고 나옵니다</summary><p>드라이브나 공유 폴더는 연결되었지만 보관본이 그 자리에 없습니다. 폴더 이름을 바꾸거나 옮겼다면 외부 스토리지에서 <a href="#storage">폴더를 다시 고르세요</a>.</p></details>
+      <details><summary>NAS에 연결되지 않습니다</summary><p>Finder의 이동 &gt; 서버에 연결에 같은 주소를 넣어 보세요. 그것도 안 되면 NAS가 켜져 있는지, 같은 네트워크에 있는지, SMB가 켜져 있는지 확인하세요. DiskClean이 로컬 네트워크의 기기를 찾도록 허용할지 macOS가 물었다면 시스템 설정 &gt; 개인정보 보호 및 보안 &gt; 로컬 네트워크에서 허용하세요.</p></details>
+      <details><summary>‘…이(가) 쓰고 있어 원본을 그대로 두었습니다’라고 나옵니다</summary><p>그 프로그램이 아직 항목에 쓰는 중입니다. 프로그램을 끈 뒤 다시 옮기세요.</p></details>
+      <details><summary>삭제 기록에 ‘진행 중’이나 ‘실패’가 있습니다</summary><p>항목을 누르면 무슨 일이 있었고 파일이 어디 있는지 나옵니다. 스토리지에 연결하지 못했던 것이라면, 연결한 뒤 DiskClean을 다시 열면 남은 일을 마칩니다.</p></details>
+      <p style="margin-top: 22px">다른 문제가 있으면 <a href="https://github.com/jedikim/diskclean/issues">GitHub에 이슈를 남겨 주세요</a>. 화면 사진에 개인 경로나 파일 이름이 보이지 않게 해 주세요.</p>
+    </section>
+
+  </main>
+
+  <footer>DiskClean은 MIT 라이선스의 <a href="https://github.com/jedikim/diskclean">오픈소스</a>이며, 보증 없이 제공합니다.</footer>
+</div>
+<script src="../map.js"></script>
+</body>
+</html>

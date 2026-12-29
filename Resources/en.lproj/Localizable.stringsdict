@@ -1,0 +1,294 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>%lld files starting with “._” would be left out of the archive, so the original was kept. You can still move it to the Trash</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld file starting with “._” would be left out of the archive, so the original was kept. You can still move it to the Trash</string>
+			<key>other</key>
+			<string>%1$lld files starting with “._” would be left out of the archive, so the original was kept. You can still move it to the Trash</string>
+		</dict>
+	</dict>
+	<key>%lld items inside are locked, so the original was kept (“Locked” in Finder)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld item inside is locked, so the original was kept (“Locked” in Finder)</string>
+			<key>other</key>
+			<string>%1$lld items inside are locked, so the original was kept (“Locked” in Finder)</string>
+		</dict>
+	</dict>
+	<key>%lld items whose names were taken are in %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld item whose name was taken is in %2$@</string>
+			<key>other</key>
+			<string>%1$lld items whose names were taken are in %2$@</string>
+		</dict>
+	</dict>
+	<key>%lld protected folders could not be read. In System Settings, remove DiskClean from the list with −, add it again, then reopen the app</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld protected folder could not be read. In System Settings, remove DiskClean from the list with −, add it again, then reopen the app</string>
+			<key>other</key>
+			<string>%1$lld protected folders could not be read. In System Settings, remove DiskClean from the list with −, add it again, then reopen the app</string>
+		</dict>
+	</dict>
+	<key>%lld re-downloadable items (%@) move along with them.</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld re-downloadable item (%2$@) moves along with them.</string>
+			<key>other</key>
+			<string>%1$lld re-downloadable items (%2$@) move along with them.</string>
+		</dict>
+	</dict>
+	<key>%lld sockets of running programs are inside, so the original was kept</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld socket of a running program is inside, so the original was kept</string>
+			<key>other</key>
+			<string>%1$lld sockets of running programs are inside, so the original was kept</string>
+		</dict>
+	</dict>
+	<key>%lld temporary items are left at: %@</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>%1$lld temporary item is left at: %2$@</string>
+			<key>other</key>
+			<string>%1$lld temporary items are left at: %2$@</string>
+		</dict>
+	</dict>
+	<key>%llu items inside cannot be read</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>llu</string>
+			<key>one</key>
+			<string>%1$llu item inside cannot be read</string>
+			<key>other</key>
+			<string>%1$llu items inside cannot be read</string>
+		</dict>
+	</dict>
+	<key>Contains files changed %lld days ago</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Contains files changed %1$lld day ago</string>
+			<key>other</key>
+			<string>Contains files changed %1$lld days ago</string>
+		</dict>
+	</dict>
+	<key>Deleted %lld times before and back again</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Deleted %1$lld time before and back again</string>
+			<key>other</key>
+			<string>Deleted %1$lld times before and back again</string>
+		</dict>
+	</dict>
+	<key>Download unchanged for %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Download unchanged for %1$lld day</string>
+			<key>other</key>
+			<string>Download unchanged for %1$lld days</string>
+		</dict>
+	</dict>
+	<key>Large file unchanged for %lld days</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Large file unchanged for %1$lld day</string>
+			<key>other</key>
+			<string>Large file unchanged for %1$lld days</string>
+		</dict>
+	</dict>
+	<key>Move %lld items (%@)</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Move %1$lld item (%2$@)</string>
+			<key>other</key>
+			<string>Move %1$lld items (%2$@)</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items (%@) to external storage</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Moved %1$lld item (%2$@) to external storage</string>
+			<key>other</key>
+			<string>Moved %1$lld items (%2$@) to external storage</string>
+		</dict>
+	</dict>
+	<key>Moved %lld items (%@) to the Trash</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Moved %1$lld item (%2$@) to the Trash</string>
+			<key>other</key>
+			<string>Moved %1$lld items (%2$@) to the Trash</string>
+		</dict>
+	</dict>
+	<key>Permanently delete %lld items (%@)?</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Permanently delete %1$lld item (%2$@)?</string>
+			<key>other</key>
+			<string>Permanently delete %1$lld items (%2$@)?</string>
+		</dict>
+	</dict>
+	<key>Permanently deleted %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Permanently deleted %1$lld item</string>
+			<key>other</key>
+			<string>Permanently deleted %1$lld items</string>
+		</dict>
+	</dict>
+	<key>Put back %lld items</key>
+	<dict>
+		<key>NSStringLocalizedFormatKey</key>
+		<string>%1$#@count@</string>
+		<key>count</key>
+		<dict>
+			<key>NSStringFormatSpecTypeKey</key>
+			<string>NSStringPluralRuleType</string>
+			<key>NSStringFormatValueTypeKey</key>
+			<string>lld</string>
+			<key>one</key>
+			<string>Put back %1$lld item</string>
+			<key>other</key>
+			<string>Put back %1$lld items</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
